@@ -33,47 +33,47 @@ import time
 # PART 1 - Hash table lookup                              (Weeks 2, 11)
 # =====================================================================
 def build_index(records, key):
-    """Index records by record[key] and find duplicate keys.
-
-    records : list of dicts, e.g. [{"id": "A", ...}, {"id": "B", ...}]
-    key     : the field to index by, e.g. "id"
-
-    Return (index, duplicates)
-      index      : dict  key value -> record   (keep the FIRST record seen)
-      duplicates : list of key values seen more than once, in the order found
-
-    Example: records with ids A, B, A  ->  ({"A": ..., "B": ...}, ["A"])
-    Target: expected O(n) time.
-    """
-    raise NotImplementedError("Part 1: build_index")
+    index, duplicates, reported = {}, [], set()
+    for rec in records:
+        k = rec[key]
+        if k in index:
+            if k not in reported:
+                reported.add(k)
+                duplicates.append(k)
+        else:
+            index[k] = rec
+    return index, duplicates
 
 
 # =====================================================================
 # PART 2 - Merge sort and binary search                        (Week 4)
 # =====================================================================
 def merge_sort(items, key=lambda x: x):
-    """Return a NEW list with the items sorted by key(item), smallest first.
-
-    Must be STABLE: items with equal keys keep their original order.
-    Steps: 1) a list of 0 or 1 items is already sorted
-           2) split in half and merge_sort each half (recursion)
-           3) merge the two sorted halves: repeatedly take the smaller front item
-              (when the keys are equal, take from the LEFT half -> stable)
-    Target: O(n log n).
-    """
-    raise NotImplementedError("Part 2: merge_sort")
+    if len(items) <= 1:
+        return list(items)
+    mid = len(items) // 2
+    left = merge_sort(items[:mid], key)
+    right = merge_sort(items[mid:], key)
+    merged, i, j = [], 0, 0
+    while i < len(left) and j < len(right):
+        if key(right[j]) < key(left[i]):
+            merged.append(right[j]); j += 1
+        else:
+            merged.append(left[i]); i += 1
+    merged.extend(left[i:])
+    merged.extend(right[j:])
+    return merged
 
 
 def lower_bound(sorted_items, target, key=lambda x: x):
-    """Binary search on a list already sorted by key.
-
-    Return the FIRST index i where key(sorted_items[i]) >= target.
-    If every item is smaller than target, return len(sorted_items).
-
-    Example: [1, 3, 3, 5, 9] with target 3 -> 1,  target 4 -> 3,  target 10 -> 5
-    Target: O(log n).  Keep two pointers lo, hi and halve the range each step.
-    """
-    raise NotImplementedError("Part 2: lower_bound")
+    lo, hi = 0, len(sorted_items)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if key(sorted_items[mid]) < target:
+            lo = mid + 1
+        else:
+            hi = mid
+    return lo
 
 
 # =====================================================================
