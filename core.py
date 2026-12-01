@@ -172,11 +172,8 @@ def dp_select(items, capacity):
         value = item["value"]
 
         for c in range(capacity + 1):
-            skip = best[i - 1][c]
-
-            take = 0
-
-            if weight <= c:
+            best[i][c] = best[i - 1][c]  # skip: always a candidate
+            if weight <= c:  # take: only if it fits
                 take = best[i - 1][c - weight] + value
                 if take > best[i][c]:
                     best[i][c] = take
