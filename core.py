@@ -97,8 +97,16 @@ class MinHeap:
         return len(self._a)
 
     def push(self, priority, item):
-        """Add an item. Append at the end, then 'bubble up'. O(log n)."""
-        raise NotImplementedError("Part 3: MinHeap.push")
+        self._a.append((priority, self._count, item))
+        self._count += 1
+        i = len(self._a) - 1
+        while i > 0:
+            parent = (i - 1) // 2
+            if self._a[i][:2] < self._a[parent][:2]:
+                self._a[i], self._a[parent] = self._a[parent], self._a[i]
+                i = parent
+            else:
+                break
 
     def peek(self):
         """Return (priority, item) with the smallest priority without removing it.
