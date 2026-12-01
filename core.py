@@ -115,12 +115,30 @@ class MinHeap:
         return priority, item
 
     def pop(self):
-        """Remove and return (priority, item) with the smallest priority.
-        Move the last entry to the top, then 'bubble down'.
-        Raise IndexError if the heap is empty. O(log n)."""
-        raise NotImplementedError("Part 3: MinHeap.pop")
+        if not self._a:
+            raise IndexError("pop from an empty heap")
 
+        priority, _counter, item = self._a[0]  # read the winner BEFORE removing anything
+        last = self._a.pop()  # remove the last leaf
 
+        if self._a:  # entries remain -> repair the root
+            self._a[0] = last
+            i = 0
+            n = len(self._a)
+            while True:
+                left = 2 * i + 1
+                right = 2 * i + 2
+                smallest = i
+                if left < n and self._a[left][:2] < self._a[smallest][:2]:
+                    smallest = left
+                if right < n and self._a[right][:2] < self._a[smallest][:2]:
+                    smallest = right
+                if smallest == i:
+                    break
+                self._a[i], self._a[smallest] = self._a[smallest], self._a[i]
+                i = smallest
+
+        return priority, item
 # =====================================================================
 # PART 4 - Greedy                                               (Week 5)
 # =====================================================================
