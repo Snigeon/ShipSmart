@@ -360,16 +360,29 @@ def mst_kruskal(nodes, edges):
 # PART 7 - String matching                                     (Week 12)
 # =====================================================================
 def kmp_search(text, pattern):
-    """Knuth-Morris-Pratt. Return a list of EVERY start index where pattern
-    occurs in text, overlapping matches included. Empty pattern -> [].
+    n, m = len(text), len(pattern)
+    if m == 0 or m > n:
+        return []
 
-    Example: kmp_search("aaaa", "aa") -> [0, 1, 2]
-    1) build the failure table: fail[i] = length of the longest proper prefix of
-       pattern[:i+1] that is also a suffix of it
-    2) scan the text once, never moving backwards in the text
-    Target: O(n + m).  Do not use str.find, str.index, `in` on strings, or re.
-    """
-    raise NotImplementedError("Part 7: kmp_search")
+    fail = [0] * m
+    k = 0
+    for i in range(1, m):
+        while k > 0 and pattern[i] != pattern[k]:
+            k = fail[k - 1]
+        if pattern[i] == pattern[k]:
+            k += 1
+        fail[i] = k
+
+    hits, q = [], 0
+    for i in range(n):
+        while q > 0 and text[i] != pattern[q]:
+            q = fail[q - 1]
+        if text[i] == pattern[q]:
+            q += 1
+        if q == m:
+            hits.append(i - m + 1)
+            q = fail[m - 1]
+    return hits
 
 
 # =====================================================================
