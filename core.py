@@ -109,9 +109,10 @@ class MinHeap:
                 break
 
     def peek(self):
-        """Return (priority, item) with the smallest priority without removing it.
-        Raise IndexError if the heap is empty. O(1)."""
-        raise NotImplementedError("Part 3: MinHeap.peek")
+        if not self._a:
+            raise IndexError("peek from an empty heap")
+        priority, _counter, item = self._a[0]
+        return priority, item
 
     def pop(self):
         """Remove and return (priority, item) with the smallest priority.
