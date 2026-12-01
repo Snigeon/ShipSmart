@@ -178,8 +178,8 @@ def dp_select(items, capacity):
 
             if weight <= c:
                 take = best[i - 1][c - weight] + value
-
-                best[i][c] = max(skip, take)
+                if take > best[i][c]:
+                    best[i][c] = take
 
     chosen_ids = []
     total_value = best[n][capacity]
